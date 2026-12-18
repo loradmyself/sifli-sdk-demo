@@ -1,0 +1,15 @@
+Import('RTT_ROOT')
+Import('rtconfig')
+Import('SIFLI_SDK')
+import os
+from building import *
+
+cwd = GetCurrentDir()
+
+src = ["ota_wifi_tran.c"]
+# framed_proto: framed_proto_link.h (TCP transport hooks / framed_proto_rx_* API)
+CPPPATH = [cwd, os.path.join(SIFLI_SDK, 'middleware/framed_proto')]
+
+group = DefineGroup('wifi_tran', src, depend=['USING_SCREEN_CAST_WIFI'], CPPPATH=CPPPATH)
+
+Return('group')
